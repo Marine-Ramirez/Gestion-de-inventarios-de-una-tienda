@@ -1,0 +1,97 @@
+class Producto:
+    def __init__(self, id, nombre, cantidad, precio):
+        self.id = id
+        self.nombre = nombre
+        self.cantidad = cantidad
+        self.precio = precio
+
+    def __str__(self):
+        return f"ID: {self.id} | Nombre: {self.nombre} | Cantidad: {self.cantidad} | Precio: ${self.precio}"
+
+
+class Inventario:
+    def __init__(self):
+        self.productos = []
+
+    def agregar(self, producto):
+        if any(p.id == producto.id for p in self.productos):
+            print("⚠️ El ID ya existe.")
+        else:
+            self.productos.append(producto)
+            print("✅ Producto agregado.")
+
+    def eliminar(self, id):
+        for p in self.productos:
+            if p.id == id:
+                self.productos.remove(p)
+                print("🗑 Producto eliminado.")
+                return
+        print("❌ Producto no encontrado.")
+
+    def actualizar(self, id, cantidad, precio):
+        for p in self.productos:
+            if p.id == id:
+                p.cantidad = cantidad
+                p.precio = precio
+                print("✏️ Producto actualizado.")
+                return
+        print("❌ Producto no encontrado.")
+
+    def buscar(self, nombre):
+        encontrados = [p for p in self.productos if nombre.lower() in p.nombre.lower()]
+        if encontrados:
+            for p in encontrados:
+                print(p)
+        else:
+            print("❌ No se encontraron productos.")
+
+    def mostrar(self):
+        if not self.productos:
+            print("📦 Inventario vacío.")
+        else:
+            for p in self.productos:
+                print(p)
+
+
+# ---- MENÚ ----
+inventario = Inventario()
+
+while True:
+    print("\n--- SISTEMA DE INVENTARIO ---")
+    print("1. Agregar")
+    print("2. Eliminar")
+    print("3. Actualizar")
+    print("4. Buscar por nombre")
+    print("5. Mostrar todos")
+    print("6. Salir")
+
+    opcion = input("Seleccione una opción: ")
+
+    if opcion == "1":
+        id = int(input("ID: "))
+        nombre = input("Nombre: ")
+        cantidad = int(input("Cantidad: "))
+        precio = float(input("Precio: "))
+        inventario.agregar(Producto(id, nombre, cantidad, precio))
+
+    elif opcion == "2":
+        inventario.eliminar(int(input("ID a eliminar: ")))
+
+    elif opcion == "3":
+        id = int(input("ID a actualizar: "))
+        cantidad = int(input("Nueva cantidad: "))
+        precio = float(input("Nuevo precio: "))
+        inventario.actualizar(id, cantidad, precio)
+
+    elif opcion == "4":
+        inventario.buscar(input("Nombre a buscar: "))
+
+    elif opcion == "5":
+        inventario.mostrar()
+
+    elif opcion == "6":
+        print("👋 Saliendo del sistema...")
+        break
+
+    else:
+        print("⚠️ Opción inválida.")
